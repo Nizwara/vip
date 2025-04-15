@@ -28,7 +28,7 @@ apt install -y bzip2 gzip coreutils screen curl && wget https://raw.githubuserco
 ❏ STEP 4 :     
 ➽ If during the installation connection was lost, login to the vps again and run the command ☞shell
 ```
-tmux attach -t faiq
+tmux attach -t killer
 ```
 OR
 ```
