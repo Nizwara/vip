@@ -11,29 +11,6 @@ export COLBG1="$(cat /etc/rmbl/theme/$colornow | grep -w "BG" | cut -d: -f2|sed 
 WH='\033[1;37m'
 ###########- END COLOR CODE -##########
 
-ipsaya=$(curl -sS ipinfo.io/ip)
-data_server=$(curl -v --insecure --silent https://google.com/ 2>&1 | grep Date | sed -e 's/< Date: //')
-date_list=$(date +"%Y-%m-%d" -d "$data_server")
-data_ip="https://raw.githubusercontent.com/Nizwara/permission/main/ipmini"
-checking_sc() {
-    useexp=$(curl -sS $data_ip | grep $ipsaya | awk '{print $3}')
-    if [[ $date_list < $useexp ]]; then
-        echo -ne
-    else
-        systemctl stop nginx
-        echo -e "$COLOR1גגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגג${NC}"
-        echo -e "$COLOR1ג${NC}${COLBG1}          ${WH}ג¢ AUTOSCRIPT PREMIUM ג¢                 ${NC}$COLOR1ג $NC"
-        echo -e "$COLOR1גגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגג${NC}"
-        echo -e "$COLOR1גגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגג${NC}"
-        echo -e "$COLOR1ג            ${RED}PERMISSION DENIED !${NC}                  $COLOR1ג"
-        echo -e "$COLOR1ג   ${yl}Your VPS${NC} $ipsaya \033[0;36mHas been Banned${NC}      $COLOR1ג"        
-        echo -e "$COLOR1ג     ${yl}Buy access permissions for scripts${NC}          $COLOR1ג"
-        echo -e "$COLOR1ג             \033[0;32mContact Your Admin ${NC}                 $COLOR1ג"
-        echo -e "$COLOR1גגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגג${NC}"
-        exit
-    fi
-}
-checking_sc
 
 clear
 IP=$(wget -qO- ipinfo.io/ip);
