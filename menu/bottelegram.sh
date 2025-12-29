@@ -41,14 +41,20 @@ zip -r $IP.zip backup > /dev/null 2>&1
 zip -r $IP-$date.zip backup > /dev/null 2>&1
 rclone copy /root/$IP-$date.zip dr:backup/
 url=$(rclone link dr:backup/$IP-$date.zip)
-id=(`echo $url | grep '^https' | cut -d'=' -f2`)
-link="https://drive.google.com/u/4/uc?id=${id}&export=download"
+
+if [[ -z "$url" ]]; then
+    link="Not available (rclone failed)"
+else
+    id=(`echo $url | grep '^https' | cut -d'=' -f2`)
+    link="https://drive.google.com/u/4/uc?id=${id}&export=download"
+fi
+
 curl -F chat_id="$id_chat" -F document=@"$IP.zip" -F caption="Thank You For Using this Script
 Domain : $domain
 IP VPS : $IP
 Date   : $date
 Time   : $time WIB
-Link Google : $link" https://api.telegram.org/bot$token/sendDocument &> /dev/null
+Link Backup : $link" https://api.telegram.org/bot$token/sendDocument &> /dev/null
 rm -fr /root/backup &> /dev/null
 rm -fr /root/user-backup &> /dev/null
 rm -f /root/$NameUser.zip &> /dev/null
